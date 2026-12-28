@@ -41,7 +41,7 @@
   <div class="aufruf">
     <p>Das Kartenduell, in dem du das Schlachtfeld selbst baust.</p>
     <a class="knopf" href="#kampf">So spielst du</a>
-    <small>Bald für iPhone, iPad und Android</small>
+    <a class="bescheid" href="#bald">Bald für iPhone, iPad und Android. Sag mir Bescheid!</a>
   </div>
 </section>
 
@@ -108,7 +108,15 @@
   <img class="l" src="bild/h8.webp" alt="Ysmera mit einem kleinen Drachen auf der Schulter"><img class="r" src="bild/h4.webp" alt="Veyrat mit violetter Flamme im Helm">
   <div>
     <img src="bild/logo.webp" alt="Fight for Oruma" width="1300" height="797">
-    <p>Wir bauen gerade die letzten Teile. Das Spiel kommt für iPhone, iPad und Android.</p>
+    <p>Das Spiel kommt für iPhone, iPad und Android. Wir schreiben dir, wenn es losgeht und wenn es Neues gibt.</p>
+    <form id="post" novalidate>
+      <label for="post-mail">Deine E-Mail-Adresse</label>
+      <input id="post-mail" name="mail" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="post-stand">
+      <label class="ja"><input id="post-ja" type="checkbox" required><span>Ich bin mindestens 16 und möchte Neuigkeiten zu Fight for Oruma per <span style="white-space:nowrap">E-Mail</span>. Abmelden geht jederzeit. <a href="datenschutz.html">Datenschutz</a></span></label>
+      <input class="falle" name="falle" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="knopf" type="submit">Sag mir Bescheid</button>
+      <p id="post-stand" role="status"></p>
+    </form>
   </div>
 </section>
 </main>

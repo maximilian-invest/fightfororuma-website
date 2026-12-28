@@ -40,6 +40,20 @@ $('zurueck').addEventListener('click', () => weg(-1)); $('weiter').addEventListe
 
 $('pfad').innerHTML = ['l4', 'l7', 'l12', 'l15', 'l24'].map((l, i) => `<div><img src="bild/${l}.webp" alt="" loading="lazy"><span>Akt ${i + 1}</span></div>`).join('');
 
+/* Newsletter */
+const post = $('post'), sag = (t, nein) => { $('post-stand').textContent = t; $('post-stand').className = nein ? 'nein' : ''; };
+post.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!$('post-mail').value.trim() || !$('post-mail').checkValidity()) { sag('Schau bitte noch einmal auf deine E-Mail-Adresse.', 1); return $('post-mail').focus(); }
+  if (!$('post-ja').checked) { sag('Setz bitte noch das Häkchen.', 1); return $('post-ja').focus(); }
+  const k = post.querySelector('button'); k.disabled = true; sag('Einen Moment ...');
+  let stand = 'fehler';
+  try { stand = (await (await fetch('https://dsrhhkiyrgswqqvcpmmt.supabase.co/functions/v1/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mail: $('post-mail').value, ja: true, falle: post.falle.value }) })).json()).stand; } catch {}
+  k.disabled = false;
+  if (stand === 'gesendet') { post.classList.add('fertig'); sag('Fast geschafft! Wir haben dir eine Mail geschickt. Tipp dort auf den Knopf, dann bist du dabei. Nichts da? Schau auch im Spam-Ordner nach.'); }
+  else sag({ ungueltig: 'Schau bitte noch einmal auf deine E-Mail-Adresse.', zuviel: 'Gerade gab es zu viele Anmeldungen. Versuch es bitte morgen noch einmal.' }[stand] || 'Das hat nicht geklappt. Versuch es bitte gleich noch einmal.', 1);
+});
+
 /* Film nur abspielen, wenn Bewegung erwünscht ist */
 const film = document.querySelector('video');
 if (matchMedia('(prefers-reduced-motion:reduce)').matches) { film.autoplay = false; film.pause(); film.controls = true; }
