@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Anmeldung bestätigen · Fight for Oruma</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="icon" href="bild/oruma.webp" type="image/webp"><link rel="stylesheet" href="stil.css?v=2"></head><body>
+<html lang="de"><head><meta charset="utf-8"><title>Anmeldung bestätigen · Fight for Oruma</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="icon" href="bild/oruma.webp" type="image/webp"><link rel="stylesheet" href="stil.css?v=3"></head><body>
 <main><section id="bald" class="allein">
   <img class="l" src="bild/h8.webp" alt=""><img class="r" src="bild/h4.webp" alt="">
   <div>
@@ -19,7 +19,7 @@ const alt = 'Dieser Link gilt nicht mehr. Melde dich auf der Startseite einfach 
 if (!code) ende(alt);
 $('ja').addEventListener('click', async () => {
   $('ja').disabled = true; let stand = 'fehler';
-  try { stand = (await (await fetch('https://dsrhhkiyrgswqqvcpmmt.supabase.co/functions/v1/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) })).json()).stand; } catch {}
+  try { stand = (await (await fetch('https://dsrhhkiyrgswqqvcpmmt.supabase.co/functions/v1/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, sprache: document.documentElement.lang }) })).json()).stand; } catch {}
   $('ja').disabled = false;
   if (stand === 'dabei') ende('Du bist dabei! Sobald es etwas Neues gibt, schreiben wir dir.');
   else if (stand === 'abgelaufen') ende(alt);

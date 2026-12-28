@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Confirm your sign-up · Fight for Oruma</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="icon" href="../bild/oruma.webp" type="image/webp"><link rel="stylesheet" href="../stil.css?v=3"></head><body>
+<main><section id="bald" class="allein">
+  <img class="l" src="../bild/h8.webp" alt=""><img class="r" src="../bild/h4.webp" alt="">
+  <div>
+    <a href="index.html"><img src="../bild/logo.webp" alt="Fight for Oruma, to the home page" width="1300" height="797"></a>
+    <p id="stand" role="status">One more tap and you are in.</p>
+    <button class="knopf" type="button" id="ja">Yes, count me in</button>
+    <a class="knopf" id="heim" href="index.html" hidden>To the home page</a>
+  </div>
+</section></main>
+<footer><nav aria-label="Legal"><a href="../imprint.html">Legal notice</a><a href="../privacy.html">Privacy policy</a></nav></footer>
+<script>
+{
+/* Bestätigt wird erst beim Tippen, weil manche Mailprogramme Links von selbst öffnen. */
+const $ = i => document.getElementById(i), code = location.hash.slice(1);
+const ende = t => { $('stand').textContent = t; $('ja').hidden = true; $('heim').hidden = false; };
+const alt = 'This link is no longer valid. Just sign up again on the home page.';
+if (!code) ende(alt);
+$('ja').addEventListener('click', async () => {
+  $('ja').disabled = true; let stand = 'fehler';
+  try { stand = (await (await fetch('https://dsrhhkiyrgswqqvcpmmt.supabase.co/functions/v1/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, sprache: document.documentElement.lang }) })).json()).stand; } catch {}
+  $('ja').disabled = false;
+  if (stand === 'dabei') ende('You are in! We will write to you as soon as there is news.');
+  else if (stand === 'abgelaufen') ende(alt);
+  else $('stand').textContent = 'That did not work. Please try again in a moment.';
+});
+}
+</script>
+</body></html>
