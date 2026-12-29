@@ -31,7 +31,7 @@ const AVATARE = EN ? [
   ['h7', 'f', 'Varkan', 20, 2, 'Brandmal', 'Ein Gegner erhält Brand 2.'],
   ['h8', 'f', 'Ysmera Drachentochter', 19, 1, 'Blutfeuer', 'Ein eigenes Wesen erhält +2 Angriff und erleidet 1 Schaden.'],
 ];
-$('wahl').innerHTML = AVATARE.map(([id, v, n], i) => `<button type="button" class="${v}" id="av-${id}" aria-pressed="${!i}" aria-label="${n}"><img src="${BILD}${id}.webp" alt=""></button>`).join('');
+$('wahl').innerHTML = AVATARE.map(([id, v, n], i) => `<button type="button" class="${v}" id="av-${id}" aria-pressed="${!i}" aria-label="${n}"><img src="${BILD}kopf_${id}.webp" alt=""></button>`).join('');
 const zeig = i => {
   const [id, v, n, leben, c, kraft, text] = AVATARE[i], b = $('av-bild');
   $('avatare').dataset.volk = v; b.src = `${BILD}${id}.webp`; b.alt = n; b.style.animation = 'none'; b.offsetWidth; b.style.animation = '';
@@ -40,35 +40,35 @@ const zeig = i => {
 };
 [...$('wahl').children].forEach((k, i) => k.addEventListener('click', () => zeig(i)));
 
-/* Beispielkarten: Kosten, Angriff, Leben und Text wie im Katalog */
+/* Beispielkarten: Bilder aus dem Spiel, Kosten, Angriff, Leben und Text für Vorleseprogramme */
 const KARTEN = EN ? [
-  ['m17', 'm', 'Cavalry Captain', 6, 4, 6, 'Gallop. Your other Riders have +1 Attack.'],
-  ['u12', 'u', 'Necromancer', 4, 2, 3, 'Arrival: Summon 2 Skeletons (1/1).'],
-  ['f13', 'f', 'Dragon Priestess', 3, 3, 4, 'Arrival: Draw a Dragon from your deck.'],
-  ['e14', 'e', 'Falconer', 3, 2, 2, 'Arrival: Summon 1 Hunting Falcon (1/1, Flying).'],
-  ['n09', 'n', 'Assassin', 4, 2, 2, 'Stealth, Poison.'],
-  ['u08', 'u', 'Bone Knight', 5, 4, 2, 'Gallop, Undying.'],
-  ['f15', 'f', 'Volcano Smith', 4, 2, 5, 'Arrival: Give adjacent friendly creatures +2 Attack.'],
-  ['e10', 'e', 'Moon Priestess', 3, 2, 5, 'Turn End: Heal adjacent friendly creatures for 2.'],
-  ['m01', 'm', 'Gatekeeper', 1, 1, 2, 'Guard.'],
-  ['n23', 'n', 'Captain Brannoc', 6, 4, 4, 'Arrival: Summon 2 Hirelings (2/2).'],
+  ['m17', 'Cavalry Captain', 6, 4, 6, 'Gallop. Your other Riders have +1 Attack.'],
+  ['f31', 'Ignarath, the Worldburner', 9, 8, 9, 'Flying. Arrival: Deal 3 damage to all enemy creatures and 2 to the enemy avatar.'],
+  ['e31', 'Sylvaren, the White Stag', 4, 4, 5, 'Gallop, Agile. Turn Start: Place 1 land next to it.'],
+  ['u10', 'Vampire Countess', 6, 5, 4, 'Flying, Lifesteal.'],
+  ['m14', 'Guardian Angel', 5, 2, 5, 'Flying, Guard.'],
+  ['f12', 'Flame Rider', 5, 5, 4, 'Gallop, Rush.'],
+  ['u12', 'Necromancer', 4, 2, 3, 'Arrival: Summon 2 Skeletons (1/1).'],
+  ['e16', 'Silvermane', 5, 4, 4, 'Gallop. Arrival: Give adjacent friendly creatures +1/+2.'],
+  ['u17', 'Death Knight', 7, 6, 7, 'Lifesteal, Guard.'],
+  ['m05', 'Knight of the Order', 3, 3, 1, 'Shield.'],
 ] : [
-  ['m17', 'm', 'Rittmeister', 6, 4, 6, 'Ritt. Andere eigene Reiter haben +1 Angriff.'],
-  ['u12', 'u', 'Totenbeschwörer', 4, 2, 3, 'Auftritt: Ruf 2 Gerippe (1/1).'],
-  ['f13', 'f', 'Drachenpriesterin', 3, 3, 4, 'Auftritt: Zieh einen Drachen aus deinem Deck.'],
-  ['e14', 'e', 'Falknerin', 3, 2, 2, 'Auftritt: Ruf 1 Jagdfalken (1/1, Flug).'],
-  ['n09', 'n', 'Attentäterin', 4, 2, 2, 'Tarnung, Gift.'],
-  ['u08', 'u', 'Knochenritter', 5, 4, 2, 'Ritt, Wiederkehr.'],
-  ['f15', 'f', 'Vulkanschmied', 4, 2, 5, 'Auftritt: Eigene Wesen daneben erhalten +2 Angriff.'],
-  ['e10', 'e', 'Mondpriesterin', 3, 2, 5, 'Zugende: Heile eigene Wesen daneben um 2.'],
-  ['m01', 'm', 'Torwächter', 1, 1, 2, 'Wache.'],
-  ['n23', 'n', 'Hauptmann Brannoc', 6, 4, 4, 'Auftritt: Ruf 2 Söldlinge (2/2).'],
+  ['m17', 'Rittmeister', 6, 4, 6, 'Ritt. Andere eigene Reiter haben +1 Angriff.'],
+  ['f31', 'Ignarath, der Weltenbrand', 9, 8, 9, 'Flug. Auftritt: 3 Schaden an allen Gegnern und 2 am gegnerischen Avatar.'],
+  ['e31', 'Sylvaren, der Weiße Hirsch', 4, 4, 5, 'Ritt, Wendig. Zugbeginn: Lege 1 Land daneben.'],
+  ['u10', 'Vampirfürstin', 6, 5, 4, 'Flug, Lebensraub.'],
+  ['m14', 'Wächterengel', 5, 2, 5, 'Flug, Wache.'],
+  ['f12', 'Flammenreiter', 5, 5, 4, 'Ritt, Eile.'],
+  ['u12', 'Totenbeschwörer', 4, 2, 3, 'Auftritt: Rufe 2 Gerippe (1/1).'],
+  ['e16', 'Silbermähne', 5, 4, 4, 'Ritt. Auftritt: Eigene Wesen daneben erhalten +1/+2.'],
+  ['u17', 'Todesritter', 7, 6, 7, 'Lebensraub, Wache.'],
+  ['m05', 'Ordensritter', 3, 3, 1, 'Schild.'],
 ];
-$('stapel').innerHTML = KARTEN.map(([id, v, n, c, a, h, t]) => `<article class="karte ${v}"><b class="kosten" aria-label="${WORT.kostet} ${c} Oruma">${c}</b><div class="bild"><img src="${BILD}${id}.webp" alt="" loading="lazy"></div><h3>${n}</h3><p>${t}</p><b class="wert a" aria-label="${a} ${WORT.angriff}">${a}</b><b class="wert h" aria-label="${h} ${WORT.leben}">${h}</b></article>`).join('');
+$('stapel').innerHTML = KARTEN.map(([id, n, c, a, h, t]) => `<img src="${BILD}k_${id}_${EN ? 'en' : 'de'}.webp" width="340" height="520" loading="lazy" alt="${n}. ${WORT.kostet} ${c} Oruma, ${a} ${WORT.angriff}, ${h} ${WORT.leben}. ${t}">`).join('');
 const weg = r => $('stapel').scrollBy({ left: r * Math.max(260, innerWidth * .6), behavior: 'smooth' });
 $('zurueck').addEventListener('click', () => weg(-1)); $('weiter').addEventListener('click', () => weg(1));
 
-$('pfad').innerHTML = ['l4', 'l7', 'l12', 'l15', 'l24'].map((l, i) => `<div><img src="${BILD}${l}.webp" alt="" loading="lazy"><span>${WORT.akt} ${i + 1}</span></div>`).join('');
+$('pfad').innerHTML = ['akt1', 'akt2', 'akt3', 'akt4', 'akt5'].map((l, i) => `<div><img src="${BILD}${l}.webp" alt="" loading="lazy"><span>${WORT.akt} ${i + 1}</span></div>`).join('');
 
 /* Newsletter */
 const post = $('post'), sag = (t, nein) => { $('post-stand').textContent = t; $('post-stand').className = nein ? 'nein' : ''; };
@@ -86,6 +86,6 @@ post.addEventListener('submit', async e => {
 
 /* Film nur abspielen, wenn Bewegung erwünscht ist */
 const film = document.querySelector('video');
-if (matchMedia('(prefers-reduced-motion:reduce)').matches) { film.autoplay = false; film.pause(); film.controls = true; }
+if (film && matchMedia('(prefers-reduced-motion:reduce)').matches) { film.autoplay = false; film.pause(); film.controls = true; }
 const kopf = $('kopf'), rolle = () => kopf.classList.toggle('fest', scrollY > innerHeight * .45); addEventListener('scroll', rolle, { passive: true }); rolle();
 }
